@@ -6,7 +6,7 @@
  */
 
 import { RAG_MIN_SCORE, RAG_TOP_K } from "../ai-config.js";
-import { embedTexts } from "../openai.js";
+import { embedTexts } from "../gemini.js";
 import { queryWorkspaceVectors } from "../pinecone.js";
 
 /** A source chunk returned from Pinecone with similarity score. */

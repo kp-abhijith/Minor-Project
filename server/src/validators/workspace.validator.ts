@@ -1,11 +1,16 @@
 import { z } from "zod";
-import { CHAT_MODELS } from "../lib/ai-config.js";
+import { resolveChatModel } from "../lib/ai-config.js";
 
 export const createWorkspaceSchema = z.object({
     title: z.string().trim().min(1, "Title is required").max(120),
     description: z.string().trim().max(500).optional(),
     icon: z.string().trim().max(8).optional(),
-    defaultModel: z.enum(CHAT_MODELS).optional(),
+    defaultModel: z
+        .string()
+        .trim()
+        .min(1)
+        .transform((val) => resolveChatModel(val))
+        .optional(),
 });
 
 export const updateWorkspaceSchema = createWorkspaceSchema.partial().refine(

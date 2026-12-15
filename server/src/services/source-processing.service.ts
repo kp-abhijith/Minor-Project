@@ -8,7 +8,7 @@
  * Source (PDF / text)
  *   → extractSourceContent   — pull plain text (from DB or Cloudinary PDF)
  *   → chunkSourceContent     — split into chunks, save to Postgres
- *   → embedAndIndexSource    — embed chunks with OpenAI, upsert to Pinecone
+ *   → embedAndIndexSource    — embed chunks with Gemini, upsert to Pinecone
  *   → status: READY
  * ```
  *
@@ -18,7 +18,7 @@
 import type { PineconeRecord } from "@pinecone-database/pinecone";
 import type { Prisma } from "../generated/prisma/client.js";
 import { chunkPages, chunkText } from "../lib/chunking.js";
-import { embedTexts } from "../lib/openai.js";
+import { embedTexts } from "../lib/gemini.js";
 import { extractPdfFromCloudinary } from "../lib/pdf.js";
 import {
     deleteSourceVectors,
@@ -220,7 +220,7 @@ export async function chunkSourceContent(
 /**
  * Step 3 of the pipeline: embed chunks and store vectors in Pinecone.
  *
- * - Sends chunk text to OpenAI in batches of 50
+ * - Sends chunk text to Gemini in batches of 50
  * - Builds Pinecone records with embedding + searchable metadata
  * - Upserts vectors into the workspace namespace
  * - Marks source as `READY` with `chunkCount` and `indexedAt`

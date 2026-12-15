@@ -1,9 +1,10 @@
 import {
+    Errors,
     Pinecone,
     type Index,
     type PineconeRecord,
 } from "@pinecone-database/pinecone";
-import { EMBEDDING_DIMENSIONS } from "./openai.js";
+import { EMBEDDING_DIMENSIONS } from "./ai-config.js";
 
 const indexName = process.env.PINECONE_INDEX ?? "chaibook";
 
@@ -128,6 +129,28 @@ export async function upsertSourceVectors(
     }
 }
 
+function isPineconeNotFoundError(error: unknown): boolean {
+    if (error instanceof Errors.PineconeNotFoundError) {
+        return true;
+    }
+
+    if (
+        typeof error === "object" &&
+        error !== null &&
+        "status" in error &&
+        (error as { status?: unknown }).status === 404
+    ) {
+        return true;
+    }
+
+    if (error instanceof Error) {
+        const msg = error.message.toLowerCase();
+        return msg.includes("namespace not found") || msg.includes("404");
+    }
+
+    return false;
+}
+
 /**
  * Deletes all vectors belonging to a source within a workspace namespace.
  *
@@ -141,9 +164,19 @@ export async function deleteSourceVectors(
     sourceId: string,
 ) {
     const index = await getPineconeIndex();
-    await index.namespace(workspaceId).deleteMany({
-        filter: { sourceId: { $eq: sourceId } },
-    });
+    try {
+        await index.namespace(workspaceId).deleteMany({
+            filter: { sourceId: { $eq: sourceId } },
+        });
+    } catch (error) {
+        if (isPineconeNotFoundError(error)) {
+            console.warn(
+                `Pinecone namespace "${workspaceId}" not found while deleting source "${sourceId}"; skipping vector deletion.`,
+            );
+            return;
+        }
+        throw error;
+    }
 }
 
 /**
@@ -157,7 +190,17 @@ export async function deleteSourceVectors(
  */
 export async function deleteWorkspaceVectors(workspaceId: string) {
     const index = await getPineconeIndex();
-    await index.namespace(workspaceId).deleteAll();
+    try {
+        await index.namespace(workspaceId).deleteAll();
+    } catch (error) {
+        if (isPineconeNotFoundError(error)) {
+            console.warn(
+                `Pinecone namespace "${workspaceId}" not found while deleting workspace; skipping vector deletion.`,
+            );
+            return;
+        }
+        throw error;
+    }
 }
 
 /**

@@ -13,7 +13,7 @@
  * ```
  */
 
-import { openai } from "@ai-sdk/openai";
+import { geminiModel } from "../lib/gemini.js";
 import type { Response } from "express";
 import { z } from "zod";
 import {
@@ -27,10 +27,9 @@ import {
     type UIMessage,
 } from "ai";
 import {
-    CHAT_MODEL,
-    CHAT_MODELS,
     CONVERSATION_SUMMARY_INTERVAL,
     RECENT_MESSAGE_WINDOW,
+    resolveChatModel,
 } from "../lib/ai-config.js";
 import { enqueueConversationSummarize } from "../lib/conversation-events.js";
 import {
@@ -227,8 +226,7 @@ export async function streamWorkspaceChat(
 ) {
     const workspace = await getWorkspaceByIdForUser(workspaceId, userId);
     const requestedModel = input.model ?? workspace.defaultModel;
-    const chatModel =
-        CHAT_MODELS.find((model) => model === requestedModel) ?? CHAT_MODEL;
+    const chatModel = resolveChatModel(requestedModel);
     const webSearchEnabled =
         input.webSearch === true && !!process.env.TAVILY_API_KEY?.trim();
 
@@ -305,7 +303,7 @@ export async function streamWorkspaceChat(
                     : undefined;
 
             const result = streamText({
-                model: openai(chatModel),
+                model: geminiModel(chatModel),
                 system: systemPrompt,
                 messages: await convertToModelMessages(contextMessages),
                 tools,

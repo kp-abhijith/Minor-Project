@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { CHAT_MODELS } from "../lib/ai-config.js";
 import { workspaceIdParamSchema } from "./workspace.validator.js";
 
 export const conversationIdParamSchema = workspaceIdParamSchema.extend({
@@ -9,7 +8,7 @@ export const conversationIdParamSchema = workspaceIdParamSchema.extend({
 export const chatBodySchema = z.object({
     conversationId: z.string().trim().min(1).optional(),
     messages: z.array(z.record(z.string(), z.unknown())).min(1),
-    model: z.enum(CHAT_MODELS).optional(),
+    model: z.string().trim().min(1).optional(),
     webSearch: z.boolean().optional(),
 });
 
