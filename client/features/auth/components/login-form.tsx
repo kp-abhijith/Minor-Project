@@ -56,8 +56,22 @@ export function LoginForm({
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const callbackUrl =
+    const rawCallbackUrl =
         searchParams.get("callbackUrl") ?? authRoutes.dashboard;
+
+    function resolveCallbackUrl(pathOrUrl: string): string {
+        if (/^https?:\/\//i.test(pathOrUrl)) {
+            return pathOrUrl;
+        }
+        const origin =
+            typeof window !== "undefined"
+                ? window.location.origin
+                : (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000");
+        const normalizedPath = pathOrUrl.startsWith("/")
+            ? pathOrUrl
+            : `/${pathOrUrl}`;
+        return `${origin}${normalizedPath}`;
+    }
 
     async function handleGoogleSignIn() {
         setIsLoading(true);
@@ -65,7 +79,7 @@ export function LoginForm({
 
         const { data, error } = await signIn.social({
             provider: "google",
-            callbackURL: callbackUrl,
+            callbackURL: resolveCallbackUrl(rawCallbackUrl),
         });
 
         if (error) {
@@ -88,7 +102,7 @@ export function LoginForm({
                 <CardHeader className="text-center">
                     <CardTitle className="text-xl">Welcome back</CardTitle>
                     <CardDescription>
-                        Sign in with Google to continue to Chaibook
+                        Sign in with Google to continue to Knowvia
                     </CardDescription>
                 </CardHeader>
                 <CardContent>

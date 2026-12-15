@@ -19,9 +19,20 @@ const clientUrl = process.env.CLIENT_URL ?? "http://localhost:3000";
  *
  */
 export const auth = betterAuth({
-    baseURL: process.env.BETTER_AUTH_URL ?? clientUrl,
+    baseURL: process.env.BETTER_AUTH_URL || "http://localhost:8080",
     secret: process.env.BETTER_AUTH_SECRET,
-    trustedOrigins: [clientUrl],
+    trustedOrigins: Array.from(
+        new Set([clientUrl, "http://localhost:3000", "http://localhost:8080"]),
+    ),
+    advanced: {
+        defaultCookieAttributes: {
+            sameSite: "lax",
+            secure: false,
+        },
+    },
+    account: {
+        skipStateCookieCheck: true,
+    },
     database: prismaAdapter(prisma, {
         provider: "postgresql",
     }),

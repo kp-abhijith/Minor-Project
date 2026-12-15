@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chaibook",
+  title: "Knowvia",
   description: "Chat with your books",
 };
 

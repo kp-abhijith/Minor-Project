@@ -112,7 +112,7 @@ export function DashboardHome({ userName }: DashboardHomeProps) {
                         <span className="flex size-8 items-center justify-center rounded-xl bg-primary/15 text-base">
                             📚
                         </span>
-                        Chaibook
+                        Knowvia
                     </Link>
 
                     <div className="flex items-center gap-1.5 sm:gap-2">
@@ -231,10 +231,10 @@ export function DashboardHome({ userName }: DashboardHomeProps) {
                     )}
 
                     {!isLoading &&
-                    !error &&
-                    workspaces &&
-                    workspaces.length > 0 &&
-                    filteredWorkspaces.length === 0 ? (
+                        !error &&
+                        workspaces &&
+                        workspaces.length > 0 &&
+                        filteredWorkspaces.length === 0 ? (
                         <Empty className="rounded-3xl border bg-card">
                             <EmptyHeader>
                                 <EmptyTitle>No notebooks found</EmptyTitle>
