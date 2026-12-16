@@ -102,15 +102,16 @@ export function DashboardHome({ userName }: DashboardHomeProps) {
     const greeting = userName?.split(" ")[0] ?? "there";
 
     return (
-        <div className="min-h-svh bg-muted/30">
+        <div className="min-h-svh bg-background">
             <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-md">
                 <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 md:px-8">
                     <Link
                         href={workspaceRoutes.list}
+                        prefetch={true}
                         className="flex items-center gap-2.5 font-heading text-lg font-semibold tracking-tight"
                     >
-                        <span className="flex size-8 items-center justify-center rounded-xl bg-primary/15 text-base">
-                            📚
+                        <span className="flex size-8 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                            <BookOpenIcon className="size-4" />
                         </span>
                         Knowvia
                     </Link>
@@ -121,7 +122,12 @@ export function DashboardHome({ userName }: DashboardHomeProps) {
                             variant="ghost"
                             size="sm"
                             className="hidden sm:inline-flex"
-                            render={<Link href={memoryRoutes.settings} />}
+                            render={
+                                <Link
+                                    href={memoryRoutes.settings}
+                                    prefetch={true}
+                                />
+                            }
                         >
                             <BrainIcon />
                             Memory

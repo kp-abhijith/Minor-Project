@@ -88,6 +88,7 @@ export function WorkspaceShell({ workspace, children }: WorkspaceShellProps) {
                                                 href={workspaceRoutes.detail(
                                                     workspace.id,
                                                 )}
+                                                prefetch={true}
                                             />
                                         }
                                     >
@@ -99,7 +100,7 @@ export function WorkspaceShell({ workspace, children }: WorkspaceShellProps) {
                                     <SidebarMenuButton
                                         isActive={isLearnActive}
                                         render={
-                                            <Link href={learnPath} />
+                                            <Link href={learnPath} prefetch={true} />
                                         }
                                     >
                                         <GraduationCapIcon />
@@ -110,7 +111,7 @@ export function WorkspaceShell({ workspace, children }: WorkspaceShellProps) {
                                     <SidebarMenuButton
                                         isActive={isSourcesActive}
                                         render={
-                                            <Link href={sourcesPath} />
+                                            <Link href={sourcesPath} prefetch={true} />
                                         }
                                     >
                                         <BookOpenIcon />
@@ -125,6 +126,7 @@ export function WorkspaceShell({ workspace, children }: WorkspaceShellProps) {
                                                 href={workspaceRoutes.settings(
                                                     workspace.id,
                                                 )}
+                                                prefetch={true}
                                             />
                                         }
                                     >
@@ -147,7 +149,7 @@ export function WorkspaceShell({ workspace, children }: WorkspaceShellProps) {
                         nativeButton={false}
                         variant="ghost"
                         className="w-full justify-start"
-                        render={<Link href={workspaceRoutes.list} />}
+                        render={<Link href={workspaceRoutes.list} prefetch={true} />}
                     >
                         <ArrowLeftIcon />
                         All workspaces

@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { MoreHorizontalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -28,6 +30,7 @@ export function WorkspaceCard({
     onDelete,
     className,
 }: WorkspaceCardProps) {
+    const [isNavigating, setIsNavigating] = useState(false);
     const href = workspaceRoutes.detail(workspace.id);
     const gradient = getWorkspaceGradient(workspace.id);
 
@@ -35,11 +38,14 @@ export function WorkspaceCard({
         <article
             className={cn(
                 "group/card relative min-h-[196px] overflow-hidden rounded-3xl shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg",
+                isNavigating && "opacity-80 scale-[0.99]",
                 className,
             )}
         >
             <Link
                 href={href}
+                prefetch={true}
+                onClick={() => setIsNavigating(true)}
                 className={cn(
                     "absolute inset-0 z-0 rounded-3xl bg-linear-to-br focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                     gradient,
@@ -52,7 +58,11 @@ export function WorkspaceCard({
             <div className="pointer-events-none relative flex h-full min-h-[196px] flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
                     <span className="flex size-11 items-center justify-center rounded-2xl bg-white/20 text-2xl backdrop-blur-sm">
-                        {workspace.icon ?? "📚"}
+                        {isNavigating ? (
+                            <Spinner className="size-5 text-white" />
+                        ) : (
+                            workspace.icon ?? "📚"
+                        )}
                     </span>
 
                     <div
